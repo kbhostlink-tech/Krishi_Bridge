@@ -25,6 +25,7 @@ const ADMIN_NAV = [
   { href: "/admin/lots", label: "Lots", Icon: Package, permission: "lots.view", group: "operations" as NavGroup },
   { href: "/admin/rfqs", label: "RFQs", Icon: FileText, permission: "rfq.view", group: "operations" as NavGroup },
   { href: "/admin/disputes", label: "Disputes", Icon: Scale, permission: "transactions.view", group: "operations" as NavGroup },
+  { href: "/admin/market-rates", label: "Market Rates", Icon: TrendingUp, permission: null, group: "platform" as NavGroup },
   { href: "/admin/platform-settings", label: "Platform Settings", Icon: Landmark, permission: "escrow.release", group: "platform" as NavGroup },
   { href: "/admin/team", label: "Admin Team", Icon: UserPlus, permission: "super_admin_only", group: "platform" as NavGroup },
   { href: "/admin/analytics", label: "Analytics", Icon: TrendingUp, permission: "analytics.view", group: "platform" as NavGroup },

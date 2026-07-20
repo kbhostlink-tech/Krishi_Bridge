@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Link, useRouter, usePathname } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { BrandLogo } from "@/components/brand-logo";
+import { MarketRateTicker } from "@/components/market-rate-ticker";
 import { localeNames, localeFlags, routing } from "@/i18n/routing";
 import { getPublicLabels } from "@/lib/public-page-content-v2";
 import {
@@ -462,6 +463,8 @@ export default function LocaleHomePage() {
           </div>
         </div>
       </section>
+
+      <MarketRateTicker />
 
       {/* ═══════════════════════════════════
           FEATURES — uniform 6-card grid (3×2 desktop, 2×3 phone)
