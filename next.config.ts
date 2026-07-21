@@ -3,6 +3,18 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin();
 
+// Kept at clean URLs via rewrites → /legal/[slug] (avoids [slug] stealing /dashboard etc.)
+const LEGAL_SLUGS = [
+  "terms-and-conditions",
+  "privacy-policy",
+  "cookie-policy",
+  "disclaimer",
+  "regulatory-compliance",
+  "anti-fraud-policy",
+  "fees",
+  "security",
+] as const;
+
 const nextConfig: NextConfig = {
   turbopack: {
     root: ".",
@@ -13,6 +25,13 @@ const nextConfig: NextConfig = {
   // table matches. We keep the default and list both shapes just in case a proxy
   // preserves the slash.
   trailingSlash: false,
+
+  async rewrites() {
+    return LEGAL_SLUGS.map((slug) => ({
+      source: `/:locale/${slug}`,
+      destination: `/:locale/legal/${slug}`,
+    }));
+  },
 
   async redirects() {
     return [

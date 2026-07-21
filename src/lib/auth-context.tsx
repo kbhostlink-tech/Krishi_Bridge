@@ -21,6 +21,7 @@ interface AuthActionResult {
   error?: string;
   errorCode?: string;
   userId?: string;
+  role?: string;
   details?: unknown;
 }
 
@@ -134,7 +135,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       setUser(data.user);
       setAccessToken(data.accessToken);
-      return { success: true, userId: data.user.id };
+      return { success: true, userId: data.user.id, role: data.user.role };
     } catch {
       return { success: false, errorCode: "network_error" };
     }

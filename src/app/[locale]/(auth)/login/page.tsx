@@ -52,7 +52,11 @@ export default function LoginPage() {
     setIsSubmitting(false);
 
     if (result.success) {
-      router.push(returnUrl || "/dashboard");
+      const home =
+        result.role === "ADMIN" || result.role === "SUPER_ADMIN"
+          ? "/admin"
+          : "/dashboard";
+      router.push(returnUrl || home);
     } else {
       setError(getErrorMessage(result.errorCode));
     }
