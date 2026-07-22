@@ -86,10 +86,6 @@ const COUNTRIES = [
   },
 ];
 
-const TRUST_METRICS = ["volume", "lots", "traders", "uptime"] as const;
-
-
-
 /* ─────────────────────────────────────────────────────────────
    PAGE
 ───────────────────────────────────────────────── */
@@ -907,27 +903,6 @@ export default function LocaleHomePage() {
             <h2 className="font-sans text-sage-900 text-3xl sm:text-4xl font-extrabold tracking-tight">
               {t("home.trustTitle")}
             </h2>
-          </div>
-
-          {/* Volume metrics */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 max-w-5xl mx-auto">
-            {TRUST_METRICS.map((metric) => (
-              <div
-                key={metric}
-                className="relative bg-white rounded-2xl px-5 py-6 text-center border border-sage-100 overflow-hidden group hover:border-sage-300 transition-colors"
-              >
-                <span
-                  aria-hidden
-                  className="absolute -top-6 -right-6 w-20 h-20 rounded-full bg-terracotta/10 blur-xl group-hover:bg-terracotta/20 transition-colors"
-                />
-                <div className="relative font-sans text-sage-900 text-3xl sm:text-4xl font-extrabold tracking-tight">
-                  {t(`home.trustMetric.${metric}.value`)}
-                </div>
-                <div className="relative text-sage-500 text-xs sm:text-sm mt-1.5 font-medium">
-                  {t(`home.trustMetric.${metric}.label`)}
-                </div>
-              </div>
-            ))}
           </div>
 
           {/* Pillars */}
