@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import type { CountryMarketRates } from "@/lib/market-rates";
 
 const COUNTRY_THEMES = [
@@ -69,6 +70,7 @@ function themeFor(country: string, index: number) {
 }
 
 export function MarketRateTicker() {
+  const t = useTranslations("home");
   const [countries, setCountries] = useState<CountryMarketRates[]>([]);
 
   useEffect(() => {
@@ -89,9 +91,12 @@ export function MarketRateTicker() {
   return (
     <section
       className="relative bg-linen border-y border-sage-100"
-      aria-label="Commodity market rates by country"
+      aria-label={t("pricesThisWeek")}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <h2 className="font-heading text-2xl sm:text-3xl font-semibold tracking-tight text-ink text-center mb-6 sm:mb-8">
+          {t("pricesThisWeek")}
+        </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
           {countries.map((group, index) => {
             const theme = themeFor(group.country, index);

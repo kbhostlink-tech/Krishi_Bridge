@@ -100,7 +100,7 @@ export default function LocaleHomePage() {
   const [activePersona, setActivePersona] = useState<"farmer" | "buyer">("farmer");
 
   // Hero image carousel — cycles through 3 backgrounds with crazy transitions
-  const HERO_IMAGES = ["/kbhero1.png", "/kbherobg2.png", "/kbherobg3.png"] as const;
+  const HERO_IMAGES = ["/kbhero1new.png", "/kbherobg2.png", "/kbherobg3.png"] as const;
   const [heroSlide, setHeroSlide] = useState(0);
   useEffect(() => {
     const id = setInterval(() => {
