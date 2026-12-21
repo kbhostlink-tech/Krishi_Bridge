@@ -35,7 +35,6 @@ import {
 const PUBLIC_PATHS = new Set([
   "/about",
   "/contact",
-  "/blog",
   ...PUBLIC_INFO_PAGE_SLUGS.map((slug) => `/${slug}`),
 ]);
 
@@ -49,7 +48,6 @@ function isPublicPath(pathname: string) {
   }, normalizedPath);
 
   if (PUBLIC_PATHS.has(pathWithoutLocale)) return true;
-  if (pathWithoutLocale.startsWith("/blog/")) return true;
   return false;
 }
 
@@ -81,7 +79,6 @@ function NavBar() {
   const navLinks = [
     { href: "/marketplace", label: t("marketplace") },
     { href: "/about", label: publicLabels.about },
-    { href: "/blog", label: publicLabels.blog },
     { href: "/contact", label: publicLabels.contact },
     ...(user ? [{ href: "/dashboard", label: t("dashboard") }] : []),
     // Seller links — only visible when KYC is approved

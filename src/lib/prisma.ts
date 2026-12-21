@@ -22,19 +22,10 @@ function createPrismaClient() {
   return client;
 }
 
-/** Dev HMR keeps a cached PrismaClient — recreate when schema adds new models. */
-function isStalePrismaClient(client: PrismaClient): boolean {
-  return !("blogLike" in client) || !("blogComment" in client);
-}
-
 function getPrismaClient(): PrismaClient {
   const cached = globalForPrisma.prisma;
-  if (cached && (process.env.NODE_ENV === "production" || !isStalePrismaClient(cached))) {
+  if (cached) {
     return cached;
-  }
-
-  if (cached && globalForPrisma.pgPool) {
-    void globalForPrisma.pgPool.end().catch(() => undefined);
   }
 
   const client = createPrismaClient();
