@@ -24,7 +24,6 @@ import {
   X,
   ArrowRight,
   Check,
-  Leaf,
   MessageCircle,
   Phone,
   Mail,
@@ -36,7 +35,6 @@ import {
   Lock,
   ShieldCheck,
   Users,
-  MapPin,
   Sprout,
 } from "lucide-react";
 
@@ -45,24 +43,10 @@ import {
 ───────────────────────────────────────────────────────────── */
 
 const COMMODITIES = [
-  {
-    activeLots: 18,
-    key: "cardamom",
-    image: "/black_cardamom.png",
-    accent: "from-sage-700 to-sage-900",
-  },
-  {
-    activeLots: 14,
-    key: "orthodoxTea",
-    image: "/orthodoxtea.png",
-    accent: "from-terracotta to-amber-700",
-  },
-  {
-    activeLots: 22,
-    key: "blackTea",
-    image: "/blacktea.png",
-    accent: "from-amber-800 to-stone-900",
-  },
+  { activeLots: 18, key: "cardamom", image: "/black_cardamom.png" },
+  { activeLots: 9, key: "ginger", image: "/ginger-root.jpg" },
+  { activeLots: 11, key: "pulses", image: "/pulses-bowls.png" },
+  { activeLots: 6, key: "birdsEyeChilli", image: "/birds-eye-chilli-plant.jpg" },
 ];
 
 const COUNTRIES = [
@@ -744,88 +728,79 @@ export default function LocaleHomePage() {
       </section>
 
       {/* ═══════════════════════════════════
-          COMMODITIES — image-led cards
+          COMMODITIES — price board
       ═══════════════════════════════════ */}
-      <section id="commodities" className="bg-sage-700 py-16 sm:py-20 relative overflow-hidden">
-        <div
-          aria-hidden
-          className="absolute -top-32 -right-20 w-md h-112 rounded-full bg-sage-500/30 blur-3xl pointer-events-none"
-        />
-        <div
-          aria-hidden
-          className="absolute -bottom-32 -left-20 w-96 h-96 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"
-        />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-            <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-[0.25em] text-terracotta-light mb-3">
-                {t("home.commoditiesTagline")}
-              </span>
-              <h2 className="font-sans text-white text-3xl sm:text-4xl font-extrabold tracking-tight">
-                {t("home.commoditiesTitle")}
-              </h2>
-            </div>
+      <section id="commodities" className="bg-sage-700 py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-10 sm:mb-12">
+            <h2 className="font-sans text-white text-3xl sm:text-4xl font-extrabold tracking-tight text-balance max-w-xl">
+              {t("home.commoditiesTitle")}
+            </h2>
             <Link
               href="/marketplace"
-              className="shrink-0 inline-flex items-center gap-2 bg-white text-sage-900 hover:bg-sage-50 text-sm font-bold px-5 py-3 rounded-full transition-colors"
+              className="shrink-0 self-start sm:self-auto inline-flex items-center gap-2 bg-white text-sage-900 hover:bg-sage-50 text-sm font-bold px-5 py-3 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sage-700"
             >
               {t("home.viewAllLots")} <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <ul className="grid gap-5 md:grid-cols-2 lg:gap-6">
             {COMMODITIES.map((c) => {
               const name = t(`home.commodity.${c.key}.name`);
               return (
-              <Link
-                key={c.key}
-                href="/marketplace"
-                className="group relative rounded-3xl overflow-hidden bg-sage-800/70 border border-sage-700/60 hover:border-sage-500 hover:-translate-y-1 transition-all duration-500 shadow-xl shadow-black/20"
-              >
-                {/* Image area */}
-                <div className="relative aspect-4/3 overflow-hidden bg-sage-900">
-                  <div className={`absolute inset-0 bg-linear-to-br ${c.accent} opacity-30 mix-blend-multiply z-10`} />
-                  <Image
-                    src={c.image}
-                    alt={name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-sage-900 to-transparent z-10" />
-                  <span className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 bg-white/95 backdrop-blur text-sage-900 text-[11px] font-bold px-3 py-1 rounded-full">
-                    <Leaf className="w-3 h-3" /> {t(`home.commodity.${c.key}.tag`)}
-                  </span>
-                  <span className="absolute top-4 right-4 z-20 inline-flex items-center gap-1.5 bg-green-500/90 text-white text-[11px] font-bold px-3 py-1 rounded-full">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                    {t("home.liveLots", { count: c.activeLots })}
-                  </span>
-                </div>
-
-                {/* Body */}
-                <div className="p-6 sm:p-7">
-                  <h3 className="font-sans text-white text-xl sm:text-2xl font-extrabold tracking-tight mb-1">
-                    {name}
-                  </h3>
-                  <p className="text-sage-300 text-xs flex items-center gap-1.5 mb-5">
-                    <MapPin className="w-3.5 h-3.5" /> {t(`home.commodity.${c.key}.origin`)}
-                  </p>
-                  <div className="flex items-end justify-between gap-3 pt-4 border-t border-sage-700/60">
-                    <div>
-                      <p className="text-sage-400 text-[10px] uppercase tracking-[0.2em] mb-1">
-                        {t("home.indicativeBand")}
-                      </p>
-                      <p className="text-white text-base font-bold tabular-nums">{t(`home.commodity.${c.key}.priceBand`)}</p>
+                <li key={c.key}>
+                  <Link
+                    href="/marketplace"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl bg-sage-50 shadow-[0_18px_40px_-24px_rgba(8,28,18,0.7)] transition-shadow duration-300 hover:shadow-[0_24px_48px_-20px_rgba(8,28,18,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-sage-700 sm:flex-row md:flex-col xl:flex-row"
+                  >
+                    <div className="relative aspect-video shrink-0 overflow-hidden bg-sage-100 sm:aspect-auto sm:w-2/5 md:aspect-video md:w-auto xl:aspect-auto xl:w-2/5">
+                      <Image
+                        src={c.image}
+                        alt={name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 768px) 40vw, (max-width: 1280px) 50vw, 20vw"
+                        className="object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                      />
                     </div>
-                    <span className="inline-flex items-center gap-1 text-sage-200 text-xs font-semibold group-hover:text-white group-hover:gap-2 transition-all">
-                      {t("home.tradeNow")} <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <p className="text-terracotta-dark text-xs font-semibold">
+                        {t(`home.commodity.${c.key}.tag`)}
+                      </p>
+                      <h3 className="mt-1 font-sans text-sage-900 text-xl sm:text-2xl font-extrabold tracking-tight">
+                        {name}
+                      </h3>
+
+                      <dl className="mt-4 divide-y divide-sage-100 text-sm">
+                        <div className="flex items-baseline justify-between gap-4 py-2">
+                          <dt className="shrink-0 text-sage-500">{t("home.originColumn")}</dt>
+                          <dd className="min-w-0 truncate text-right text-sage-900 font-medium">
+                            {t(`home.commodity.${c.key}.origin`)}
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-4 py-2">
+                          <dt className="shrink-0 text-sage-500">{t("home.indicativeBand")}</dt>
+                          <dd className="text-right text-sage-900 font-bold tabular-nums whitespace-nowrap">
+                            {t(`home.commodity.${c.key}.priceBand`)}
+                          </dd>
+                        </div>
+                        <div className="flex items-baseline justify-between gap-4 py-2">
+                          <dt className="shrink-0 text-sage-500">{t("home.liveLotsColumn")}</dt>
+                          <dd className="text-right text-sage-900 font-medium tabular-nums">{c.activeLots}</dd>
+                        </div>
+                      </dl>
+
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-sage-700 transition-colors group-hover:text-sage-900">
+                        {t("home.tradeNow")}
+                        <ArrowRight className="w-4 h-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </li>
               );
             })}
-          </div>
+          </ul>
+          <p className="mt-4 text-sage-300 text-xs">{t("home.priceNote")}</p>
         </div>
       </section>
 

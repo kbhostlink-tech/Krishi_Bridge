@@ -1278,6 +1278,10 @@
     "viewAllLots": "View all lots",
     "liveLots": "{count} live",
     "indicativeBand": "Indicative band",
+    "commodityColumn": "Commodity",
+    "originColumn": "Origin",
+    "liveLotsColumn": "Live lots",
+    "priceNote": "Indicative bands are reference ranges in INR per kg, not live quotes.",
     "tradeNow": "Trade now",
     "commodity": {
       "cardamom": {
@@ -1286,17 +1290,23 @@
         "priceBand": "₹1,680–₹2,100/kg",
         "tag": "Highland Spice"
       },
-      "orthodoxTea": {
-        "name": "Orthodox Tea",
-        "origin": "Darjeeling · Ilam · Dhankuta",
-        "priceBand": "₹720–₹1,040/kg",
-        "tag": "Single-origin"
+      "ginger": {
+        "name": "Ginger",
+        "origin": "Sikkim · Meghalaya · Bhutan",
+        "priceBand": "₹90–₹180/kg",
+        "tag": "Root Spice"
       },
-      "blackTea": {
-        "name": "Black Tea",
-        "origin": "Assam · Terai · East Nepal",
-        "priceBand": "₹380–₹560/kg",
-        "tag": "Daily Brew"
+      "pulses": {
+        "name": "Pulses",
+        "origin": "North East India · Bhutan",
+        "priceBand": "₹90–₹190/kg",
+        "tag": "Staple Pulses"
+      },
+      "birdsEyeChilli": {
+        "name": "Bird's Eye Chilli",
+        "origin": "North East India",
+        "priceBand": "₹250–₹450/kg",
+        "tag": "Hot & Dried"
       }
     },
     "country": {
